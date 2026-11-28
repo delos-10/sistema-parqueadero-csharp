@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Parqueadero.Datos\Parqueadero.Datos.csproj" />
+    <ProjectReference Include="..\Parqueadero.Modelos\Parqueadero.Modelos.csproj" />
+    <ProjectReference Include="..\Parqueadero.Servicios\Parqueadero.Servicios.csproj" />
+  </ItemGroup>
+
+</Project>
