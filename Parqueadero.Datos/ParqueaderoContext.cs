@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-// PASO 2 (Juan): Descomenta la siguiente línea cuando Sebastián suba Vehiculo.cs e Ingreso.cs
-// using Parqueadero.Modelos;
+using Parqueadero.Modelos;
 
 namespace Parqueadero.Datos
 {
@@ -18,13 +17,8 @@ namespace Parqueadero.Datos
         {
         }
 
-        /* =====================================================================
-         * PASO 2 (Juan): Descomenta estos DbSet cuando Sebastián suba
-         * Vehiculo.cs e Ingreso.cs en Parqueadero.Modelos
-         * =====================================================================
         public DbSet<Vehiculo> Vehiculos => Set<Vehiculo>();
         public DbSet<Ingreso> Ingresos => Set<Ingreso>();
-         * ===================================================================== */
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -34,10 +28,6 @@ namespace Parqueadero.Datos
             }
         }
 
-        /* =====================================================================
-         * PASO 2 (Juan): Descomenta OnModelCreating cuando Sebastián suba
-         * los modelos para activar la relación 1:N (Vehiculo -> Ingreso)
-         * =====================================================================
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Vehiculo>(entity =>
@@ -62,12 +52,23 @@ namespace Parqueadero.Datos
                       .OnDelete(DeleteBehavior.Restrict);
             });
         }
-         * ===================================================================== */
 
         public static void InicializarBaseDeDatos()
         {
             using var context = new ParqueaderoContext();
             context.Database.EnsureCreated();
+
+            // Si existía un parqueadero.db vacío creado antes de activar los DbSet, lo recrea con las tablas
+            try
+            {
+                _ = context.Vehiculos.Any();
+                _ = context.Ingresos.Any();
+            }
+            catch
+            {
+                context.Database.EnsureDeleted();
+                context.Database.EnsureCreated();
+            }
         }
     }
 }
