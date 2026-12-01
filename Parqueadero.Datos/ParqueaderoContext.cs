@@ -69,6 +69,27 @@ namespace Parqueadero.Datos
                 context.Database.EnsureDeleted();
                 context.Database.EnsureCreated();
             }
+
+            // Siembra automática de datos de ejemplo la primera vez que se abre la app
+            if (!context.Vehiculos.Any())
+            {
+                var v1 = new Vehiculo { Placa = "CKM548", Tipo = "Carro", Propietario = "Juan De Los Rios" };
+                var v2 = new Vehiculo { Placa = "DEM21K", Tipo = "Moto", Propietario = "Sofía Martínez" };
+                var v3 = new Vehiculo { Placa = "JKL902", Tipo = "Carro", Propietario = "Carlos Pérez" };
+                var v4 = new Vehiculo { Placa = "MNO45G", Tipo = "Moto", Propietario = "Laura Gómez" };
+
+                context.Vehiculos.AddRange(v1, v2, v3, v4);
+                context.SaveChanges();
+
+                var ahora = DateTime.Now;
+                context.Ingresos.AddRange(
+                    new Ingreso(v1.Id, 4000, ahora.AddHours(-3)) { FechaSalida = ahora.AddHours(-1) },
+                    new Ingreso(v2.Id, 2000, ahora.AddHours(-2)) { FechaSalida = ahora.AddMinutes(-30) },
+                    new Ingreso(v3.Id, 4000, ahora.AddMinutes(-45)),
+                    new Ingreso(v4.Id, 2000, ahora.AddMinutes(-20))
+                );
+                context.SaveChanges();
+            }
         }
     }
 }
