@@ -65,3 +65,11 @@ erDiagram
 2. Restaurar los paquetes NuGet (`Microsoft.EntityFrameworkCore.Sqlite` versión estable `10.x`).
 3. Establecer `Parqueadero.Escritorio` como proyecto de inicio.
 4. Ejecutar con `F5` (la base de datos `parqueadero.db` se crea automáticamente con `EnsureCreated()`).
+
+
+*(La base de datos se crea automáticamente con datos de ejemplo listos para probar).*
+
+## Captura de la aplicación
+
+<img width="1600" height="1251" alt="image" src="https://github.com/user-attachments/assets/f495a91e-3792-41cb-90a1-5bcbbb31a12e" />
+
